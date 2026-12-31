@@ -32,6 +32,7 @@ Payal is not a developer. Explain in short, simple English, with tables or pictu
 - No booking page and no payment tracking for single Meetups. Names come from WhatsApp and are pasted in the team app.
 - The team app shows today onward, plus the last session of the month before, one for each type.
 - To cancel one session: add a line in the "No sessions" tab (code `wd`, `sat`, `tt` or `wm`, then the date like 2027-01-14).
+- Minimum spend per person, paid at the restaurant and separate from the session price: Dishtrict 35, Otantik 25, Occo 50, Tiles Board Games Cafe 40 AED. It is written in `wallet.html` (MIN) and `mastery-dates.js` (MIN).
 - No extra Nomod services: Payal does not want higher fees.
 
 ## Take care

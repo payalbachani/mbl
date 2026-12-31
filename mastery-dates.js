@@ -2,6 +2,7 @@
    A date leaves the page when its session starts.
    To cancel one session, add a line in the "No sessions" tab of the MBL Cards sheet: tt, then the date like 2027-01-14. */
 (function () {
+  var MIN = 50; /* Occo */
   var DAY = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], MON = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   function th(n) { return n + (n > 3 && n < 21 ? "th" : ["th","st","nd","rd"][n % 10] || "th"); }
   function next(day, start) {
@@ -20,9 +21,10 @@
       var c = box.dataset; box.textContent = "";
       next(+c.day, c.start).forEach(function (s) {
         var card = document.createElement("div"); card.className = "scard"; card.dataset.iso = s.iso;
-        card.innerHTML = '<div class="scard-stripe"></div><div style="display:flex;align-items:center;gap:1rem;margin-bottom:.55rem"><div style="font-size:1.8rem"></div><div><div class="sinfo-title"></div><div class="sinfo-meta"></div><div class="sinfo-price"></div></div></div><button class="sbook-btn">Book \u2192</button>';
+        card.innerHTML = '<div class="scard-stripe"></div><div style="display:flex;align-items:center;gap:1rem;margin-bottom:.55rem"><div style="font-size:1.8rem"></div><div><div class="sinfo-title"></div><div class="sinfo-meta"></div><div class="sinfo-price"></div><div class="sinfo-meta sinfo-min"></div></div></div><button class="sbook-btn">Book \u2192</button>';
         card.querySelector("div[style*='1.8rem']").textContent = c.icon; card.querySelector(".sinfo-title").textContent = s.text;
         card.querySelector(".sinfo-meta").textContent = c.time + " \u00b7 \ud83d\udccd " + c.place; card.querySelector(".sinfo-price").textContent = fee(s.text) + " \u00b7 confirms your spot";
+        card.querySelector(".sinfo-min").textContent = "Minimum spend " + MIN + " AED for food and drinks, paid at the restaurant";
         card.addEventListener("click", function () { openSheet(s.text, c.time, c.place); });
         box.appendChild(card);
       });
