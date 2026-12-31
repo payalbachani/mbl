@@ -112,8 +112,8 @@ footer{text-align:center;padding:1.5rem;font-size:.74rem;color:var(--muted);bord
 
   <div class="membership-card">
     <div class="membership-title">🌟 New Member? Join TMB Mastery</div>
-    <div class="membership-desc">Annual membership gives you access to all Mastery sessions throughout the year at both locations.</div>
-    <div class="membership-warning">⚠️ Membership alone does <strong>NOT</strong> reserve your spot at any session. You must pay the 15.48 AED admin fee separately for each session you attend.</div>
+    <div class="membership-desc">Annual membership gives you access to all Mastery sessions throughout the year at all our locations.</div>
+    <div class="membership-warning">⚠️ Membership alone does <strong>NOT</strong> reserve your spot at any session. You pay separately for each session you attend: 15.48 AED on Tuesday and Thursday, 25.80 AED on Wednesday.</div>
     <div class="membership-price">283.80 AED / year</div>
     <button class="membership-btn" onclick="openMemberForm()">🌟 Join Now — 283.80 AED</button>
   </div>
@@ -141,6 +141,7 @@ footer{text-align:center;padding:1.5rem;font-size:.74rem;color:var(--muted);bord
         <select id="m-location" style="width:100%;padding:.65rem .9rem;border:1.5px solid var(--border);border-radius:9px;font-family:DM Sans,sans-serif;font-size:.9rem;background:var(--bg);color:var(--ink);outline:none">
           <option value="Business Bay">Occo Restaurant Business Bay (Thu 12-2 PM)</option>
           <option value="Hessa Street">Occo Hessa Street (Tue 6:30-9 PM)</option>
+          <option value="Tiles Cafe JLT">Tiles Board Games Cafe, JLT (Wed 11:30 AM-2 PM)</option>
           <option value="Hola Time Square">Hola, Time Square Centre (Mon 2-4:30 PM)</option>
         </select>
       </div>
@@ -148,7 +149,7 @@ footer{text-align:center;padding:1.5rem;font-size:.74rem;color:var(--muted);bord
       <div class="summary-box">
         <div class="sum-row"><span class="sum-k">Membership</span><span class="sum-v" style="color:var(--rose)">283.80 AED / year</span></div>
         <div class="sum-row"><span class="sum-k">Access</span><span class="sum-v">All Mastery Sessions</span></div>
-        <div class="sum-row"><span class="sum-k">Admin Fee</span><span class="sum-v" style="color:var(--gold)">15.48 AED admin fee per session — pay separately each time you book</span></div>
+        <div class="sum-row"><span class="sum-k">Admin Fee</span><span class="sum-v" style="color:var(--gold)">15.48 AED per session, 25.80 AED on Wednesday. Pay each time you book</span></div>
       </div>
       <button class="btn-book" id="member-btn" onclick="submitMembership()">Proceed to Payment →</button>
     </div>
@@ -245,7 +246,7 @@ function submitMembership(){
     "<div class=\"success\">"
     +"<span class=\"succ-emoji\">🌟</span>"
     +"<div class=\"succ-title\">Welcome to TMB Mastery!</div>"
-    +"<p class=\"succ-body\">Hi <strong>"+name+"</strong>! Please complete your membership payment below.<br><br>Once paid, you can book individual sessions using the 15.48 AED admin fee.</p>"
+    +"<p class=\"succ-body\">Hi <strong>"+name+"</strong>! Please complete your membership payment below.<br><br>Once paid, you can book individual sessions for 15.48 AED, or 25.80 AED on Wednesday.</p>"
     +"<div class=\"succ-ref\"><div class=\"succ-ref-lbl\">Reference</div><div class=\"succ-ref-val\">"+ref+"</div></div>"
     +"<a href=\""+NOMOD_MEMBERSHIP+"\" target=\"_blank\" id=\"mem-pay-link\" style=\"display:block;text-decoration:none;margin-bottom:.5rem\">"
     +"<button style=\"display:block;width:100%;background:var(--rose);color:#fff;border:none;border-radius:10px;padding:.82rem 1.5rem;font-family:DM Sans,sans-serif;font-size:.92rem;font-weight:600;cursor:pointer;text-align:center\">Pay 283.80 AED Membership</button>"

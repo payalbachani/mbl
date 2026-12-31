@@ -11,7 +11,7 @@ Payal is not a developer. Explain in short, simple English, with tables or pictu
 | Website (home, Mastery booking, workshops) | HTML files here |
 | `wallet.html` | A member's own cards: buys a card, books dates, taps the gold tile when she arrives |
 | `team.html` | Team app with a personal PIN: Sessions, Payments, Members, Our team |
-| `mastery-dates.js` | Fills in the next 4 weeks on the three Mastery booking pages |
+| `mastery-dates.js` | Fills in the next 4 weeks on the four Mastery booking pages |
 | `cards-config.js` | Address of the Google script that the wallet and team app talk to |
 | Google script "MBL Cards" | Saves everything. Lives in Payal's Google account, attached to her private MBL Cards sheet. NOT in this project, because the project is public. Payal has a copy with its tests: "MBL script and tests.zip". Ask her to attach it when the script must change. |
 
@@ -23,7 +23,7 @@ Payal is not a developer. Explain in short, simple English, with tables or pictu
 
 ## Rules that Payal decided
 - Cards (online / cash AED): Weekday Meetup 206.40/200 for 11 sessions; Saturday Meetup 258/250 for 11; Mastery Tue and Thu 154.80/150 for 12, members only; Mastery yearly membership 283.80/275. Prices, links and weeks are in the "Card types" tab of the MBL Cards sheet, not in the code.
-- Wednesday Mastery starts 13 January 2027 (Tiles Board Games Cafe, JLT, 11:30 AM to 2 PM). Card 258/250, single 25.80/25 member and 41.28/40 guest. Hidden until Payal says so: "On sale" is "no" in Card types.
+- Wednesday Mastery starts 13 January 2027 (Tiles Board Games Cafe, JLT, 11:30 AM to 2 PM). Single 25.80/25 member (`mastery-tiles-book.html`) and 41.28/40 guest (`mastery-guest.html`), open for booking since 31 December 2026. The card is 258/250: it shows in the wallet when "On sale" is "yes" in Card types, and "No sessions" needs a line `wm` 2027-01-06 because that Wednesday is before the first session.
 - Cards: valid 11 or 12 weeks, 2 free cancellations, at least 24 hours before.
 - Online cards open when the member taps "I have paid". Payal or Nina check later. If the money is not there, the card locks, and her next one waits for a check. Cash cards open only when Payal or Nina confirm.
 - Only Payal and Nina see amounts and confirm payments. The rest of the team sees the result only.
