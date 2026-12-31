@@ -33,7 +33,7 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:10px;backgrou
 </style></head><body>
 <header><div class="wrap"><div class="brand"><img src="cards-logo.png" alt="The Mahjong Boutique"><h1 id="ti">My MBL wallet</h1></div><p class="mute" id="su">All your Mahjong cards in one place.</p></div></header>
 <main class="wrap"><p id="wait" class="mute" role="status">Opening...</p>
-<section id="join" hidden><div class="tip"><b>Welcome to MBL!</b>Pay for 10 sessions and get free ones on top.</div><form id="jf"><label>Your name<input id="nm" autocomplete="name" required maxlength="60"></label><label>Your WhatsApp number<input id="ph" type="tel" autocomplete="tel" placeholder="050 123 4567" required></label><p class="mute">We only use this for your MBL sessions.</p><button class="pri">Make my wallet</button></form><p class="mute">Already have a wallet? Open the link we sent you on WhatsApp.</p></section>
+<section id="join" hidden><div class="tip"><b>Welcome to MBL!</b>Pay for 10 sessions and get free ones on top.</div><form id="jf"><label>Your name<input id="nm" autocomplete="name" required maxlength="60"></label><label>Your WhatsApp number<input id="ph" type="tel" autocomplete="tel" placeholder="050 123 4567" required></label><p class="mute">We only use this for your MBL sessions.</p><button class="pri">Make my wallet</button></form><p class="mute">Already have a wallet? Please don’t make a new one. Open the link you saved, or ask our team to send it again.</p></section>
 <div id="app" hidden><section><div class="test" id="tm" hidden>Test mode: gold tiles can be tapped before the day.</div><div class="tip" id="tip" role="status"></div><div class="w" id="cards"></div><div id="bk"><h2>Book your seat</h2><p class="mute" style="margin:4px 0 10px">Pick a date. The right card is used by itself.</p><div id="rows"></div></div></section>
 <section id="a" style="margin-top:28px"><h2>More from MBL</h2><div class="w" id="shop" style="gap:10px"></div></section>
 <div style="margin-top:26px"><h2>Good to know</h2><ul id="know"></ul></div>
@@ -74,7 +74,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  const a=d.a;if(a==='buy'||a==='cash'){open='';go({a:'buy',type:d.t,how:a==='cash'?'cash':'online'}).then(()=>scrollTo(0,0))}
  else if(a==='paid'||a==='drop')go({a,card:d.c});else if(a==='book')go({a,type:d.t,date:d.d},'Booked for '+lg(d.d)+'. Our team can see it');
  else if(a==='cancel')go({a,booking:d.b,sure:late===d.b?1:0},'Cancelled');else if(a==='arrive')go({a,booking:d.b},'Welcome! Enjoy your game').then(()=>scrollTo(0,0))});
-$('jf').addEventListener('submit',async e=>{e.preventDefault();const r=await ask({a:'join',name:$('nm').value,phone:$('ph').value});if(!r)return;if(!r.ok){toast(r.say);return}setKey(r.key);go({a:'wallet'})});
+$('jf').addEventListener('submit',async e=>{e.preventDefault();const r=await ask({a:'join',name:$('nm').value,phone:$('ph').value.replace(/\D/g,'').replace(/^00/,'').replace(/^(?:971)?0?(?=5\d{8}$)/,'971')});if(!r)return;if(!r.ok){toast(r.say);return}setKey(r.key);go({a:'wallet'})});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&key&&D&&!busy)go({a:'wallet'})});
 if(!API){$('wait').textContent='This page is not connected yet.'}else if(key)go({a:'wallet'});else{$('wait').hidden=true;$('join').hidden=false}
 }</script></body></html>
