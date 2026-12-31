@@ -79,6 +79,11 @@ footer{text-align:center;padding:1.5rem;font-size:.74rem;color:var(--muted);bord
 </div>
 
 <div class="wrap">
+  <a href="/wallet.html" style="display:flex;align-items:center;gap:1rem;background:#14503c;color:#fbf6e9;text-decoration:none;border-radius:14px;padding:1.1rem 1.2rem;margin:0 0 1.4rem">
+    <span style="font-size:1.9rem;line-height:1">🀄</span>
+    <span style="flex:1"><b style="display:block;font-size:1.05rem">Have a Mastery card?</b><span style="display:block;font-size:.9rem;color:#dfe9dc;margin-top:.2rem">Book from your wallet. No new payment.<br>No card yet? Pay for 10, get 2 free.</span></span>
+    <span style="font-size:1.3rem" aria-hidden="true">→</span>
+  </a>
   <div class="sec-head">
     <span class="sec-label">Tuesday Sessions · 6:30 – 9:00 PM</span>
     <div class="sec-line"></div>
@@ -232,25 +237,29 @@ function confirmBooking(){
 
 
 function autoHidePastDates(){
-  var today=new Date();
-  var cutoff=new Date(today.getTime()-(45*24*60*60*1000));
-  var year=today.getFullYear();
-  document.querySelectorAll(".scard").forEach(function(card){
+  var today=new Date();today.setHours(0,0,0,0);
+  var year=today.getFullYear(),left=0,cards=document.querySelectorAll(".scard"),half=180*864e5;
+  cards.forEach(function(card){
     var el=card.querySelector(".sinfo-title");
-    if(!el)return;
+    if(!el){left++;return;}
     var dateStr=el.textContent.trim().replace(/([0-9]+)(st|nd|rd|th)/,"$1");
     var parsed=new Date(dateStr+" "+year);
-    if(!isNaN(parsed)&&parsed<today-180*864e5)parsed=new Date(dateStr+" "+(year+1));
-    if(!isNaN(parsed)&&parsed<cutoff)card.style.display="none";
+    if(!isNaN(parsed)&&parsed<today-half)parsed=new Date(dateStr+" "+(year+1));
+    if(!isNaN(parsed)&&parsed-today>half)parsed=new Date(dateStr+" "+(year-1));
+    if(!isNaN(parsed)&&parsed<today)card.style.display="none";else left++;
   });
   document.querySelectorAll(".sec-head").forEach(function(h){
-    var next=h.nextElementSibling,hasVisible=false;
+    var next=h.nextElementSibling,hasCard=false,hasVisible=false;
     while(next&&!next.classList.contains("sec-head")){
-      if(next.classList.contains("scard")&&next.style.display!=="none"){hasVisible=true;break;}
+      if(next.classList.contains("scard")){hasCard=true;if(next.style.display!=="none"){hasVisible=true;break;}}
       next=next.nextElementSibling;
     }
-    if(!hasVisible)h.style.display="none";
+    if(hasCard&&!hasVisible)h.style.display="none";
   });
+  if(cards.length&&!left){
+    var p=document.createElement("p");p.textContent="No dates to book right now. Please check again soon.";
+    p.style.cssText="text-align:center;padding:1.5rem 0";cards[0].parentNode.insertBefore(p,cards[0]);
+  }
 }
 document.addEventListener("DOMContentLoaded",autoHidePastDates);
 

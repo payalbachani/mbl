@@ -189,6 +189,32 @@ function confirmBooking(){
   });
 }
 
+function autoHidePastDates(){
+  var today=new Date();today.setHours(0,0,0,0);
+  var year=today.getFullYear(),left=0,cards=document.querySelectorAll(".scard"),half=180*864e5;
+  cards.forEach(function(card){
+    var el=card.querySelector(".sinfo-title");
+    if(!el){left++;return;}
+    var dateStr=el.textContent.trim().replace(/([0-9]+)(st|nd|rd|th)/,"$1");
+    var parsed=new Date(dateStr+" "+year);
+    if(!isNaN(parsed)&&parsed<today-half)parsed=new Date(dateStr+" "+(year+1));
+    if(!isNaN(parsed)&&parsed-today>half)parsed=new Date(dateStr+" "+(year-1));
+    if(!isNaN(parsed)&&parsed<today)card.style.display="none";else left++;
+  });
+  document.querySelectorAll(".sec-head").forEach(function(h){
+    var next=h.nextElementSibling,hasCard=false,hasVisible=false;
+    while(next&&!next.classList.contains("sec-head")){
+      if(next.classList.contains("scard")){hasCard=true;if(next.style.display!=="none"){hasVisible=true;break;}}
+      next=next.nextElementSibling;
+    }
+    if(hasCard&&!hasVisible)h.style.display="none";
+  });
+  if(cards.length&&!left){
+    var p=document.createElement("p");p.textContent="No dates to book right now. Please check again soon.";
+    p.style.cssText="text-align:center;padding:1.5rem 0";cards[0].parentNode.insertBefore(p,cards[0]);
+  }
+}
+document.addEventListener("DOMContentLoaded",autoHidePastDates);
 </script>
 <footer>The Mahjong Boutique - Dubai, UAE</footer>
 </body>
