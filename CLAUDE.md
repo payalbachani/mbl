@@ -25,7 +25,7 @@ Payal is not a developer. Explain in short, simple English, with tables or pictu
 - Cards (online / cash AED): Weekday Meetup 206.40/200 for 11 sessions; Saturday Meetup 258/250 for 11; Mastery Tue and Thu 154.80/150 for 12, members only; Mastery yearly membership 283.80/275. Prices, links and weeks are in the "Card types" tab of the MBL Cards sheet, not in the code.
 - Wednesday Mastery starts 13 January 2027 (Tiles Board Games Cafe, JLT, 11:30 AM to 2 PM). Single 25.80/25 member (`mastery-tiles-book.html`) and 41.28/40 guest (`mastery-guest.html`), open for booking since 31 December 2026. The card is 258/250 for 12 sessions, on sale in the wallet since 1 January 2027. It is a separate card from the Tuesday and Thursday one.
 - Cards: valid 11 or 12 weeks, 2 free cancellations, at least 24 hours before.
-- Online cards open when the member taps "I have paid". Payal or Nina check later. If the money is not there, the card locks, and her next one waits for a check. Cash cards open only when Payal or Nina confirm.
+- No tiles before the money is confirmed (Payal, 1 January 2027). Online: she pays, taps "I have paid", and the card waits until Payal or Nina tap Received. Cash: the same. This is also true for the yearly membership. "Not received" sends her back to the payment step. A line "Online cards open at once" = "yes" in Settings would open online cards immediately again.
 - Only Payal and Nina see amounts and confirm payments. The rest of the team sees the result only.
 - Rollovers: 2 for a single session; card holders use their free cancellations. Payal and Nina can always move someone.
 - Meetup lists show first names to card members. Mastery lists are never shown to members. Never tell members how many people are missing for a table.
